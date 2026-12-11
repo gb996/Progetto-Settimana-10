@@ -1,0 +1,132 @@
+/* Personalizzazioni di Bootstrap: palette dell'app e pochi elementi su misura */
+
+:root {
+	/* Palette */
+	--bg: #f4f7fb; /* Background principale - Bianco ghiaccio */
+	--surface: #ffffff; /* Card / Superfici - Bianco puro */
+	--sky-primary: #1e6091; /* Primario (Cielo) - Blu cobalto vivace */
+	--sky: #4ea8de; /* Secondario (Atmosfera) - Azzurro cielo */
+	--sun: #ffb703; /* Accento (Sole) - Giallo ambra caldo */
+	--ink: #0f172a; /* Testo principale - Blu notte scuro */
+	--slate: #64748b; /* Testo secondario - Grigio ardesia */
+
+	/* Variabili di Bootstrap collegate alla palette */
+	--bs-body-font-family: 'Poppins', system-ui, sans-serif;
+	--bs-body-bg: var(--bg);
+	--bs-body-bg-rgb: 244, 247, 251;
+	--bs-body-color: var(--ink);
+	--bs-body-color-rgb: 15, 23, 42;
+	--bs-secondary-color: var(--slate);
+	--bs-primary: var(--sky-primary);
+	--bs-primary-rgb: 30, 96, 145;
+	--bs-link-color: var(--sky-primary);
+	--bs-link-color-rgb: 30, 96, 145;
+	--bs-link-hover-color: #174c73;
+	--bs-link-hover-color-rgb: 23, 76, 115;
+}
+
+/* Superfici bianche (card, campo di ricerca) */
+.bg-surface {
+	background-color: var(--surface) !important;
+}
+
+.bg-accent {
+	background-color: var(--sun) !important;
+}
+
+.text-accent {
+	color: var(--sun) !important;
+}
+
+.text-sky {
+	color: var(--sky) !important;
+}
+
+/* Pulsante principale <Button variant='primary'> e .btn-primary */
+.btn-primary {
+	--bs-btn-bg: var(--sky-primary);
+	--bs-btn-border-color: var(--sky-primary);
+	--bs-btn-hover-bg: #174c73;
+	--bs-btn-hover-border-color: #174c73;
+	--bs-btn-active-bg: #123c5c;
+	--bs-btn-active-border-color: #123c5c;
+	--bs-btn-disabled-bg: var(--sky-primary);
+	--bs-btn-disabled-border-color: var(--sky-primary);
+}
+
+/* Pulsante CTA <Button variant='accent'> e .btn-accent */
+.btn-accent {
+	--bs-btn-color: var(--ink);
+	--bs-btn-bg: var(--sun);
+	--bs-btn-border-color: var(--sun);
+	--bs-btn-hover-color: var(--ink);
+	--bs-btn-hover-bg: #f0a800;
+	--bs-btn-hover-border-color: #f0a800;
+	--bs-btn-active-color: var(--ink);
+	--bs-btn-active-bg: #e09d00;
+	--bs-btn-active-border-color: #e09d00;
+	--bs-btn-disabled-color: var(--ink);
+	--bs-btn-disabled-bg: var(--sun);
+	--bs-btn-disabled-border-color: var(--sun);
+	font-weight: 600;
+}
+
+/* Campo di ricerca: bordo azzurro quando è attivo */
+.input-group:focus-within {
+	border-radius: 50rem;
+	box-shadow: 0 0 0 2px var(--sky);
+}
+
+/* Città preferite in alto (Nav variant='pills') */
+.nav-pills {
+	--bs-nav-link-color: var(--slate);
+	--bs-nav-link-hover-color: var(--sky-primary);
+	--bs-nav-pills-link-active-bg: var(--sky-primary);
+	--bs-nav-pills-link-active-color: #fff;
+}
+
+.nav-pills .nav-link.active {
+	font-weight: 600;
+}
+
+/* Card delle città preferite */
+.fav-card {
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s;
+}
+
+.fav-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0 0 2px var(--sky);
+}
+
+/* Riga "Ora" della tabella ora per ora */
+.row-now {
+	--bs-table-bg: #e4f2fa;
+}
+
+/* Colonna laterale del dettaglio: card meteo principale in blu */
+.side {
+	background: linear-gradient(180deg, var(--sky-primary) 0%, var(--sky) 100%);
+	color: #fff;
+	overflow: hidden;
+	/* Dentro la colonna i colori "secondari" di Bootstrap diventano bianchi */
+	--bs-secondary-color: rgba(255, 255, 255, 0.75);
+	--bs-secondary-rgb: 255, 255, 255;
+}
+
+.side .side__bg-icon {
+	position: absolute;
+	right: -40px;
+	top: -40px;
+	color: #fff !important;
+	opacity: 0.18;
+	pointer-events: none;
+}
+
+/* Card di alba e tramonto dentro la colonna blu: testo bianco */
+.side .card {
+	--bs-card-color: #fff;
+	color: #fff;
+}
